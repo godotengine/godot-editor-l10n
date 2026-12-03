@@ -10893,7 +10893,8 @@ msgstr "Demo de Shooter en Tercera Persona (TPS)"
 #: doc/classes/StaticBody3D.xml doc/classes/SurfaceTool.xml
 #: doc/classes/TextureButton.xml doc/classes/TextureRect.xml
 #: doc/classes/Thread.xml doc/classes/VBoxContainer.xml
-msgid "3D Voxel Demo"
+#, fuzzy
+msgid "Voxel Game Demo"
 msgstr "Demo de Vóxeles en 3D"
 
 #: doc/classes/AnimatableBody3D.xml
@@ -41416,7 +41417,12 @@ msgid ""
 "static class instead of [code skip-lint]Color[/code]. Additionally, named "
 "colors use [code]PascalCase[/code] syntax instead of [code]UPPER_SNAKE_CASE[/"
 "code]. For example, [code skip-lint]Color.ALICE_BLUE[/code] in GDScript is "
-"[code skip-lint]Colors.AliceBlue[/code] in C#."
+"[code skip-lint]Colors.AliceBlue[/code] in C#.\n"
+"[note]Color has a constructor that accepts an integer parameter not listed "
+"below. The integer must be a 32-bit unsigned value and is best specified in "
+"hexadecimal, e.g. [code]Color(0xRRGGBBAA)[/code]. The alpha value must "
+"always be specified, as [code]0xRRGGBB[/code] would be interpreted as "
+"[code]0x00RRGGBB[/code] instead.[/note]"
 msgstr ""
 "Un color representado en formato RGBA mediante un componente rojo ([member "
 "r]), verde ([member g]), azul ([member b]) y alfa ([member a]). Cada "
@@ -91541,7 +91547,8 @@ msgstr "Utiliza [member gi_lightmap_texel_scale] en su lugar."
 
 #: doc/classes/GeometryInstance3D.xml
 msgid "The texel density to use for lightmapping in [LightmapGI]."
-msgstr "La densidad de téxel que se utilizará para el lightmap en [LightmapGI]."
+msgstr ""
+"La densidad de téxel que se utilizará para el lightmap en [LightmapGI]."
 
 #: doc/classes/GeometryInstance3D.xml
 msgid ""
@@ -111514,11 +111521,13 @@ msgid ""
 "is [code]true[/code].\n"
 "[b]Note:[/b] When using [LightmapGI], both the direct and indirect light are "
 "baked. Since direct light is baked, the light doesn't display a specular "
-"lobe on static lightmapped meshes. Shadows on static lightmapped meshes will "
-"also look less detailed, but the light still casts shadows that can be "
-"displayed on dynamic objects. Since real-time light computations are skipped "
-"on static lightmapped meshes, this bake mode improves runtime performance "
-"compared to [constant BAKE_DYNAMIC] and [constant BAKE_DISABLED]."
+"lobe by default on static lightmapped meshes ([member "
+"LightmapGI.specular_intensity] can be enabled to get an approximation). The "
+"light will also not be able to cast shadows for dynamic objects onto static "
+"objects, although dynamic objects can still receive real-time shadows from "
+"other static or dynamic objects. Since real-time light computations are "
+"skipped on static lightmapped meshes, this bake mode improves runtime "
+"performance compared to [constant BAKE_DYNAMIC] and [constant BAKE_DISABLED]."
 msgstr ""
 
 #: doc/classes/Light3D.xml
@@ -200711,7 +200720,8 @@ msgstr ""
 #, fuzzy
 msgid ""
 "Returns the pose position of the bone at [param bone_idx]. The returned "
-"[Vector3] is in the local coordinate space of the [Skeleton3D] node."
+"[Vector3] is in the local coordinate space of the bone's parent, or of the "
+"[Skeleton3D] node if the bone has no parent."
 msgstr ""
 "La posición global del nodo, en relación con el mundo (normalmente en la "
 "esquina superior izquierda de la ventana)."
@@ -200870,10 +200880,12 @@ msgstr ""
 "índice [param bone_idx]."
 
 #: doc/classes/Skeleton3D.xml
+#, fuzzy
 msgid ""
 "Sets the pose position of the bone at [param bone_idx] to [param position]. "
-"[param position] is a [Vector3] describing a position local to the "
-"[Skeleton3D] node."
+"[param position] is a [Vector3] describing a position in the local "
+"coordinate space of the bone's parent, or of the [Skeleton3D] node if the "
+"bone has no parent."
 msgstr ""
 "Establece la posición de la pose del hueso en el índice [param bone_idx] a "
 "[param position]. [param position] es un [Vector3] que describe una posición "

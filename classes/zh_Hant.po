@@ -9998,7 +9998,8 @@ msgstr "第三人稱射擊（TPS）示範"
 #: doc/classes/StaticBody3D.xml doc/classes/SurfaceTool.xml
 #: doc/classes/TextureButton.xml doc/classes/TextureRect.xml
 #: doc/classes/Thread.xml doc/classes/VBoxContainer.xml
-msgid "3D Voxel Demo"
+#, fuzzy
+msgid "Voxel Game Demo"
 msgstr "3D 體素示範"
 
 #: doc/classes/AnimatableBody3D.xml
@@ -36830,6 +36831,7 @@ msgid "A color represented in RGBA format."
 msgstr "以 RGBA 格式表示的顏色。"
 
 #: doc/classes/Color.xml
+#, fuzzy
 msgid ""
 "A color represented in RGBA format by a red ([member r]), green ([member "
 "g]), blue ([member b]), and alpha ([member a]) component. Each component is "
@@ -36865,7 +36867,12 @@ msgid ""
 "static class instead of [code skip-lint]Color[/code]. Additionally, named "
 "colors use [code]PascalCase[/code] syntax instead of [code]UPPER_SNAKE_CASE[/"
 "code]. For example, [code skip-lint]Color.ALICE_BLUE[/code] in GDScript is "
-"[code skip-lint]Colors.AliceBlue[/code] in C#."
+"[code skip-lint]Colors.AliceBlue[/code] in C#.\n"
+"[note]Color has a constructor that accepts an integer parameter not listed "
+"below. The integer must be a 32-bit unsigned value and is best specified in "
+"hexadecimal, e.g. [code]Color(0xRRGGBBAA)[/code]. The alpha value must "
+"always be specified, as [code]0xRRGGBB[/code] would be interpreted as "
+"[code]0x00RRGGBB[/code] instead.[/note]"
 msgstr ""
 "由紅（[member r]）、綠（[member g]）、藍（[member b]）和 alpha（[member a]）"
 "分量表示的 RGBA 格式的顏色。每個分量都是一個 32 位元浮點值，通常介於 "
@@ -103714,6 +103721,7 @@ msgstr ""
 "響烘焙 [VoxelGI] 和 SDFGI（請參閱 [member Environment.sdfgi_enabled]）。"
 
 #: doc/classes/Light3D.xml
+#, fuzzy
 msgid ""
 "Light is taken into account in static baking ([VoxelGI], [LightmapGI], SDFGI "
 "([member Environment.sdfgi_enabled])). The light can be moved around or "
@@ -103722,11 +103730,13 @@ msgid ""
 "is [code]true[/code].\n"
 "[b]Note:[/b] When using [LightmapGI], both the direct and indirect light are "
 "baked. Since direct light is baked, the light doesn't display a specular "
-"lobe on static lightmapped meshes. Shadows on static lightmapped meshes will "
-"also look less detailed, but the light still casts shadows that can be "
-"displayed on dynamic objects. Since real-time light computations are skipped "
-"on static lightmapped meshes, this bake mode improves runtime performance "
-"compared to [constant BAKE_DYNAMIC] and [constant BAKE_DISABLED]."
+"lobe by default on static lightmapped meshes ([member "
+"LightmapGI.specular_intensity] can be enabled to get an approximation). The "
+"light will also not be able to cast shadows for dynamic objects onto static "
+"objects, although dynamic objects can still receive real-time shadows from "
+"other static or dynamic objects. Since real-time light computations are "
+"skipped on static lightmapped meshes, this bake mode improves runtime "
+"performance compared to [constant BAKE_DYNAMIC] and [constant BAKE_DISABLED]."
 msgstr ""
 "光照會參與靜態烘焙（[VoxelGI]、[LightmapGI]、SDFGI（[member "
 "Environment.sdfgi_enabled]））。光源可以被移動或修改，但其全域光照不會即時更"
@@ -189291,9 +189301,11 @@ msgstr ""
 "SkeletonModifier3D.modification_processed]。"
 
 #: doc/classes/Skeleton3D.xml
+#, fuzzy
 msgid ""
 "Returns the pose position of the bone at [param bone_idx]. The returned "
-"[Vector3] is in the local coordinate space of the [Skeleton3D] node."
+"[Vector3] is in the local coordinate space of the bone's parent, or of the "
+"[Skeleton3D] node if the bone has no parent."
 msgstr ""
 "回傳骨骼在 [param bone_idx]處的姿勢位置。回傳的 [Vector3] 位於 [Skeleton3D] "
 "節點的區域座標空間中。"
@@ -189449,10 +189461,12 @@ msgid ""
 msgstr "將索引號為 [param bone_idx] 的骨骼的姿勢變換設定為 [param pose]。"
 
 #: doc/classes/Skeleton3D.xml
+#, fuzzy
 msgid ""
 "Sets the pose position of the bone at [param bone_idx] to [param position]. "
-"[param position] is a [Vector3] describing a position local to the "
-"[Skeleton3D] node."
+"[param position] is a [Vector3] describing a position in the local "
+"coordinate space of the bone's parent, or of the [Skeleton3D] node if the "
+"bone has no parent."
 msgstr ""
 "將 [param bone_idx] 處的骨骼姿勢位置設定為 [param position]。[param "
 "position] 是一個 [Vector3]，描述區域於 [Skeleton3D] 節點的位置。"
